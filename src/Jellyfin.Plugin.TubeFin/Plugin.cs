@@ -1,6 +1,8 @@
 using Jellyfin.Plugin.TubeFin.Core;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
+using MediaBrowser.Controller.Configuration;
+using MediaBrowser.Model.Branding;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
 
@@ -45,7 +47,11 @@ public class PluginConfiguration : BasePluginConfiguration, IOrganizerOptions
 
     public CoverStyle CoverStyle { get; set; } = CoverStyle.Collage;
 
+    public CollectionLayout CollectionLayout { get; set; } = CollectionLayout.Original;
+
     public SmartCollection[] SmartCollections { get; set; } = [];
+
+    public CollectionGroup[] CollectionGroups { get; set; } = [];
 
     public int TitlePoints { get; set; } = 3;
 
@@ -65,9 +71,13 @@ public class PluginConfiguration : BasePluginConfiguration, IOrganizerOptions
 
 public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 {
-    public Plugin(IApplicationPaths paths, IXmlSerializer serializer)
+    private const string Branding = "branding";
+    private readonly IServerConfigurationManager _server;
+
+    public Plugin(IApplicationPaths paths, IXmlSerializer serializer, IServerConfigurationManager server)
         : base(paths, serializer)
     {
+        _server = server;
         Instance = this;
     }
 
@@ -78,6 +88,32 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public override string Description => "Organizes YouTube videos into categories, with clean titles, useful tags and collections.";
 
     public override Guid Id => new("6f0b1c52-3d0e-4d5a-9a57-2f6c1f1e7b94");
+
+    public override void UpdateConfiguration(BasePluginConfiguration configuration)
+    {
+        base.UpdateConfiguration(configuration);
+        ApplyLayout();
+    }
+
+    public override void OnUninstalling()
+    {
+        // Only in memory: until Jellyfin restarts, a scan could still start a run and put the block back.
+        Configuration.CollectionLayout = CollectionLayout.Original;
+        ApplyLayout();
+        base.OnUninstalling();
+    }
+
+    /// <summary>Brings the plugin's block in the server's custom CSS in line with the settings.</summary>
+    public void ApplyLayout()
+    {
+        var branding = (BrandingOptions)_server.GetConfiguration(Branding);
+        var css = Layout.Merge(branding.CustomCss, Configuration.CollectionLayout);
+        if (css != (branding.CustomCss ?? string.Empty))
+        {
+            branding.CustomCss = css;
+            _server.SaveConfiguration(Branding, branding);
+        }
+    }
 
     public IEnumerable<PluginPageInfo> GetPages()
     {

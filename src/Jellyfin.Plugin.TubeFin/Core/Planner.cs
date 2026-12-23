@@ -198,6 +198,19 @@ public static class Planner
             result.TryAdd(prefix + name, new PlannedCollection(members, name, string.Empty));
         }
 
+        // Last, because a group can only hold collections that exist. Groups never hold groups, so there are no loops.
+        var single = result.Where(c => c.Value.Members.Count > 0).ToDictionary(c => c.Key, c => c.Value);
+        foreach (var group in options.CollectionGroups.Where(g => !string.IsNullOrWhiteSpace(g.Name)))
+        {
+            var name = group.Name.Trim();
+            var parts = group.Collections.Select(c => prefix + c.Trim()).Distinct().Where(single.ContainsKey).ToList();
+            if (parts.Count > 0)
+            {
+                var members = parts.SelectMany(p => single[p].Members).Distinct().ToList();
+                result.TryAdd(prefix + name, new PlannedCollection(members, name, group.Color) { Parts = parts });
+            }
+        }
+
         return result;
     }
 

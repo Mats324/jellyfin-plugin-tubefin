@@ -32,6 +32,8 @@ public interface IOrganizerOptions
 
     SmartCollection[] SmartCollections { get; }
 
+    CollectionGroup[] CollectionGroups { get; }
+
     int TitlePoints { get; }
 
     int TagPoints { get; }

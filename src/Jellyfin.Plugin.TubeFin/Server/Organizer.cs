@@ -117,6 +117,8 @@ public sealed class Organizer(LibraryReader reader, CollectionWriter collections
             return (0, 0);
         }
 
+        // A new version of the plugin may bring a better style.
+        Plugin.Instance!.ApplyLayout();
         var state = store.Load();
         var plan = Planner.Build(reader.Read(options), state, options);
         foreach (var (video, edits) in plan.Manual)
@@ -205,10 +207,12 @@ public sealed class Organizer(LibraryReader reader, CollectionWriter collections
     private async Task<(int Changed, int Videos)> RestoreCore(Action<double> report, List<string> errors, CancellationToken cancellationToken)
     {
         // Otherwise the next scheduled run would undo the restore.
-        if (Options.AutoRun)
+        if (Options.AutoRun || Options.CollectionLayout != CollectionLayout.Original)
         {
             Options.AutoRun = false;
+            Options.CollectionLayout = CollectionLayout.Original;
             Plugin.Instance!.SaveConfiguration();
+            Plugin.Instance.ApplyLayout();
         }
 
         var state = store.Load();

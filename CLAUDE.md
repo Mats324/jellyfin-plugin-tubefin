@@ -14,7 +14,7 @@ dotnet test tests/Jellyfin.Plugin.TubeFin.Tests --filter PlannerTests         # 
 python tools/package.py --url https://example.com/download                    # zip and manifest in dist/
 ```
 
-To release, raise `<Version>` in the plugin's csproj and push the matching tag, such as `v0.1.0.0`. The workflow tests, packages and publishes it.
+To release, raise `<Version>` in the plugin's csproj and push the matching tag, such as `v0.2.0.0`. The workflow tests, packages and publishes it.
 
 ## Architecture
 
@@ -26,6 +26,8 @@ To release, raise `<Version>` in the plugin's csproj and push the matching tag, 
 
 - **User edits always win.** A difference between Jellyfin and `ItemRecord.Applied` is a user edit, kept in `PluginState.Manual`. `Applied` includes confirmed edits, so restoring must go through `Metadata.Restored`.
 - **Never write during a library scan.** A metadata refresh that is already running overwrites the change, sometimes leaving our locks in place. `Metadata.Absorb` tells such refreshes from user edits; mistaking one for the other makes junk permanent. Automatic mode runs as a post-scan task, when refreshes are over.
+- `Core/Layout.cs` owns one marked block in the server's custom CSS and must never touch the rest. It depends on class names of jellyfin-web, so check it by eye after a Jellyfin update. The web client caches the CSS for a minute.
+- Groups hold collections and never other groups. A user can still build a loop by hand, which `CollectionWriter.Parts` avoids closing.
 - `library.GetItemById` throws on an empty ID.
 - `Jellyfin.*` and `SkiaSharp` packages must match the server version and are never shipped with the plugin.
 - Jellyfin's custom element polyfill takes `createElement(tag, 'emby-…')` with a plain string, and its text fields fail when created without a parent, so those are plain elements with the `emby-*` classes.

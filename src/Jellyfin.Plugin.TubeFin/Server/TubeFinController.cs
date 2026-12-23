@@ -34,7 +34,7 @@ public class TubeFinController(Organizer organizer) : ControllerBase
             Edited = plan.Manual.Count,
             Changes = plan.Changes.Count,
             Samples = Sample(plan.Changes).Select(c => new { Before = c.Live, c.After, c.Channel, c.Reasons }),
-            Collections = plan.Collections.Select(c => new { Name = c.Key, c.Value.Members.Count }),
+            Collections = plan.Collections.Select(c => new { Name = c.Key, c.Value.Members.Count, c.Value.Parts }),
             Uncategorized = plan.Uncategorized.OrderByDescending(u => u.Value).Select(u => new { Channel = u.Key, Count = u.Value })
         };
     }

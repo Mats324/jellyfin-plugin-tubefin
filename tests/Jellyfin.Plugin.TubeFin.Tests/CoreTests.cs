@@ -118,6 +118,31 @@ public class ClassifierTests
     }
 }
 
+public class LayoutTests
+{
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("body { color: red; }")]
+    [InlineData("/* mine */\n.a { margin: 0; }")]
+    public void LeavesTheRestOfTheCssAlone(string? css)
+    {
+        var wide = Layout.Merge(css, CollectionLayout.Wide);
+        var list = Layout.Merge(wide, CollectionLayout.List);
+        Assert.StartsWith(css ?? string.Empty, wide);
+        Assert.Equal(wide, Layout.Merge(wide, CollectionLayout.Wide));
+        Assert.Equal(Layout.Merge(css, CollectionLayout.List), list);
+        Assert.Equal(css ?? string.Empty, Layout.Merge(list, CollectionLayout.Original));
+    }
+
+    [Fact]
+    public void KeepsCssAddedAfterTheBlock()
+        => Assert.Equal("a { }\nb { }", Layout.Merge(Layout.Merge("a { }", CollectionLayout.Large) + "b { }", CollectionLayout.Original));
+
+    [Fact]
+    public void WithoutALayoutNothingIsRewritten() => Assert.Equal("a { }\n\n", Layout.Merge("a { }\n\n", CollectionLayout.Original));
+}
+
 public class PlannerTests
 {
     private readonly PluginConfiguration _options = new()
@@ -191,6 +216,27 @@ public class PlannerTests
         Assert.Equal(["Genres", "Name", "Overview", "Tags"], Live(1).Locked);
         Assert.Equal(3, plan.Collections["Mat"].Members.Count);
         Assert.Empty(Build().Changes);
+    }
+
+    [Fact]
+    public void GroupsHoldOnlyCollectionsThatExist()
+    {
+        _options.CollectionPrefix = "YT";
+        _options.Categories = [.. _options.Categories, new() { Name = "Empty", Keywords = ["nothing"] }];
+        _options.CollectionGroups =
+        [
+            new() { Name = "Group", Collections = ["Mat", " Recent ", "Mat", "Empty", "Missing", "Outer", "Group"] },
+            new() { Name = "Outer", Collections = ["Group"] },
+            new() { Name = "Mat", Collections = ["Recent"] },
+            new() { Name = " ", Collections = ["Mat"] }
+        ];
+
+        var found = Build().Collections;
+        Assert.Equal(["YT Mat", "YT Recent"], found["YT Group"].Parts);
+        Assert.Equal(3, found["YT Group"].Members.Count);
+        Assert.Equal("YT Group", found.Keys.Last());
+        Assert.DoesNotContain("YT Outer", found.Keys);
+        Assert.Empty(found["YT Mat"].Parts);
     }
 
     [Fact]

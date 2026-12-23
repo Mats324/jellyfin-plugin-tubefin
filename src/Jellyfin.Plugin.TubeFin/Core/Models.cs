@@ -38,6 +38,28 @@ public enum CoverStyle
     Collage
 }
 
+/// <summary>How the web client shows the videos of a collection.</summary>
+public enum CollectionLayout
+{
+    /// <summary>Jellyfin's own: upright posters.</summary>
+    Original,
+    Wide,
+    Large,
+    List
+}
+
+/// <summary>A collection that holds other collections.</summary>
+public class CollectionGroup
+{
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>Gets or sets the cover color, such as #335577. Empty picks one from the name.</summary>
+    public string Color { get; set; } = string.Empty;
+
+    /// <summary>Gets or sets the names of the categories and collections by date to hold.</summary>
+    public string[] Collections { get; set; } = [];
+}
+
 /// <summary>A collection filled by date instead of by category.</summary>
 public class SmartCollection
 {
@@ -151,7 +173,11 @@ public sealed record LibraryVideo
     public required ItemValues Live { get; init; }
 }
 
-public sealed record PlannedCollection(IReadOnlyList<Guid> Members, string Title, string Color);
+public sealed record PlannedCollection(IReadOnlyList<Guid> Members, string Title, string Color)
+{
+    /// <summary>Gets the names of the collections to hold. If there are any, the videos only serve to draw the cover.</summary>
+    public IReadOnlyList<string> Parts { get; init; } = [];
+}
 
 public sealed record PlannedChange(Guid Id, string Video, string Channel, ItemValues Live, ItemValues Original, ItemValues After, IReadOnlyList<string> Reasons);
 

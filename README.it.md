@@ -12,12 +12,13 @@ Un plugin per Jellyfin che divide i video di YouTube in categorie e mette ordine
 
 - **Categorie con regole modificabili**: canali, playlist, parole chiave e generi di YouTube. L'anteprima mostra il motivo di ogni categoria.
 - **Raccolte** per ogni categoria, con copertina, e altre che si aggiornano da sole per data, come gli ultimi 50 video su un argomento.
+- **Raccolte a misura di video.** Jellyfin taglia le miniature in locandine verticali; puoi scegliere una griglia larga, una griglia grande o un elenco.
 - **Le tue modifiche vincono.** Se cambi un titolo, un genere o un tag in Jellyfin, TubeFin lo conserva.
 - **Reversibile.** I metadati originali vengono salvati prima di ogni modifica, e *Ripristina originali* li rimette.
 - **Privato.** Non si collega mai a internet: niente account, intelligenza artificiale o statistiche. Vedi [Privacy](#privacy).
 - **Su misura.** Ogni regola si cambia dalla pagina delle impostazioni, e l'anteprima segue ogni modifica.
 
-Usa solo i campi standard di Jellyfin, quindi il risultato si vede in ogni app.
+Categorie e raccolte usano i campi standard di Jellyfin, quindi si vedono in ogni app. Solo l'aspetto delle raccolte è limitato al sito web.
 
 > **Versione iniziale (0.x).** Funziona, ma le impostazioni possono ancora cambiare da una versione all'altra. Provata su Windows con Jellyfin 12.4; Linux e Docker non sono ancora stati provati.
 
@@ -68,9 +69,21 @@ Maiuscole e accenti non contano. Le parole chiave valgono come parole intere; un
 - **Titoli e descrizioni:** frasi da togliere, come *(Official Video)*.
 - **Generi e tag:** tenere anche i generi di YouTube, tag da tenere o togliere sempre, quanti e quanto diffusi.
 - **Raccolte:** un testo davanti ai nomi, copertine con miniature, solo a colori o assenti, e quante raccolte per data vuoi.
+- **Gruppi:** raccolte che ne contengono altre, come cartelle. Jellyfin elenca comunque anche quelle interne nella pagina Collezioni.
+- **Aspetto delle raccolte:** originale di Jellyfin, griglia larga, griglia grande con titoli interi, oppure elenco. Vedi [Aspetto](#aspetto).
 - **Canali da lasciare stare:** riprendono i dati originali.
 
 Le modifiche valgono dalla prossima esecuzione, senza riavviare Jellyfin.
+
+## Aspetto
+
+Jellyfin non ha un'impostazione per la forma dei video nelle raccolte, quindi TubeFin aggiunge un blocco riconoscibile al CSS personalizzato del server, senza toccare il resto. Di conseguenza:
+
+- vale per ogni raccolta che contiene episodi o video, per tutti gli utenti
+- funziona nel sito web di Jellyfin e nelle app basate su di esso, non in quelle con grafica propria, come le app per TV
+- una modifica si vede dopo circa un minuto, ricaricando la pagina
+
+Se scegli *Originale di Jellyfin*, ripristini gli originali o disinstalli il plugin, il blocco viene tolto.
 
 ## Privacy
 

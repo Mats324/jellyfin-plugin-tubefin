@@ -28,7 +28,8 @@ public sealed class CollectionWriter(
             cancellationToken.ThrowIfCancellationRequested();
             try
             {
-                var box = await SyncMembers(name, planned.Members, state).ConfigureAwait(false);
+                var members = planned.Parts.Count > 0 ? Parts(name, planned, state) : planned.Members;
+                var box = await SyncMembers(name, members, state).ConfigureAwait(false);
                 if (box is not null && covers != CoverStyle.None && planned.Members.Count > 0)
                 {
                     await UpdateCover(box, name, planned, covers, plan, state, cancellationToken).ConfigureAwait(false);
@@ -64,6 +65,15 @@ public sealed class CollectionWriter(
     }
 
     private static HashSet<Guid> Members(BoxSet box) => box.GetLinkedChildren().Select(i => i.Id).ToHashSet();
+
+    /// <summary>Finds the collections a group holds, except one the user put the group into: that would be a loop.</summary>
+    private List<Guid> Parts(string name, PlannedCollection group, PluginState state)
+    {
+        var own = state.Collections.GetValueOrDefault(name)?.Id ?? Find(name)?.Id;
+        return group.Parts.Select(p => Get(state.Collections.GetValueOrDefault(p)?.Id ?? Guid.Empty)).OfType<BoxSet>()
+            .Where(b => own is null || !Members(b).Contains(own.Value))
+            .Select(b => b.Id).ToList();
+    }
 
     private async Task<BoxSet?> SyncMembers(string name, IReadOnlyList<Guid> wanted, PluginState state)
     {

@@ -12,12 +12,13 @@ A Jellyfin plugin that sorts your YouTube videos into categories, and tidies up 
 
 - **Categories by rules you can edit**: channels, playlists, keywords and YouTube genres. The preview shows why each video got its category.
 - **Collections** for every category, with covers, and others that refill themselves by date, such as the latest 50 videos about one topic.
+- **Video-shaped collections.** Jellyfin crops thumbnails into upright posters; choose a wide grid, a large grid or a list instead.
 - **Your edits win.** Change a title, a genre or a tag in Jellyfin, and TubeFin keeps it.
 - **Reversible.** The original metadata is saved before anything is changed, and *Restore originals* brings it back.
 - **Private.** It never connects to the internet: no accounts, no AI, no statistics. See [Privacy](#privacy).
 - **Yours to shape.** Every rule can be changed from the settings page, and the preview follows each change.
 
-Everything uses standard Jellyfin fields, so it shows up in every app.
+Categories and collections use standard Jellyfin fields, so they show up in every app. Only the layout of collections is limited to the web client.
 
 > **Early version (0.x).** It works, but settings may still change between versions. Tested on Windows with Jellyfin 12.4; Linux and Docker have not been tried yet.
 
@@ -68,9 +69,21 @@ Case and accents do not matter. Keywords match whole words, and a final `*` acce
 - **Titles and descriptions:** phrases to remove, such as *(Official Video)*.
 - **Genres and tags:** keep the YouTube genres too, tags to keep or remove always, how many, how common they must be.
 - **Collections:** a text in front of the names, covers with thumbnails, with color only, or none, and any number of collections by date.
+- **Groups:** collections that hold other collections, like folders. Jellyfin still lists the inner ones on its Collections page too.
+- **Layout of collections:** Jellyfin's own, wide grid, large grid with full titles, or list. See [Layout](#layout).
 - **Channels to leave alone:** they get their original data back.
 
 Changes apply from the next run, without restarting Jellyfin.
+
+## Layout
+
+Jellyfin has no setting for the shape of videos inside collections, so TubeFin adds a marked block to the custom CSS of the server and leaves the rest of it alone. This means that:
+
+- it applies to every collection that holds episodes or videos, for all users
+- it works in the web client and in the apps based on it, not in apps with their own design, such as those for TV
+- a change shows up after about a minute, once the page is reloaded
+
+Choosing *Jellyfin's own*, restoring the originals or uninstalling the plugin removes the block.
 
 ## Privacy
 
@@ -100,7 +113,7 @@ dotnet test tests/Jellyfin.Plugin.TubeFin.Tests
 python tools/package.py --url https://example.com/download   # zip and manifest in dist/
 ```
 
-Pushing a tag such as `v0.1.0.0` builds a GitHub release with the zip and the manifest.
+Pushing a tag such as `v0.2.0.0` builds a GitHub release with the zip and the manifest.
 
 ## License
 

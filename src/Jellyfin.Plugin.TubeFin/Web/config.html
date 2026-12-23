@@ -18,6 +18,21 @@
 #TubeFinPage > [data-role=content] { overflow: visible; }
 #TubeFinPage .tf-bar { background: rgba(32, 32, 32, .97); bottom: 0; padding: .2em 1em; position: sticky; z-index: 2; }
 #TubeFinPage .tf-off > summary { opacity: .55; }
+#TubeFinPage fieldset { border: 0; margin: 1.5em 0; min-width: 0; padding: 0; }
+#TubeFinPage legend { font-weight: bold; padding: 0; }
+#TubeFinPage .tf-layouts { display: grid; gap: .8em; grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); margin: .8em 0; }
+#TubeFinPage .tf-layouts label { background: rgba(128, 128, 128, .13); border: 2px solid transparent; border-radius: .3em; cursor: pointer; padding: .8em; }
+#TubeFinPage .tf-layouts label:has(:checked) { border-color: #00a4dc; }
+#TubeFinPage .tf-layouts label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+#TubeFinPage .tf-mock { align-content: start; display: grid; gap: .4em; height: 7.5em; margin-bottom: .7em; overflow: hidden; }
+#TubeFinPage .tf-mock i { background: linear-gradient(135deg, #00a4dc, #aa5cc3); border-radius: .15em; display: block; }
+#TubeFinPage .tf-mock u { background: rgba(128, 128, 128, .6); border-radius: 1em; display: block; height: .25em; margin-top: .25em; width: 70%; }
+#TubeFinPage .tf-Original { grid-template-columns: repeat(6, 1fr); }
+#TubeFinPage .tf-Original i { aspect-ratio: 2 / 3; }
+#TubeFinPage .tf-Wide { grid-template-columns: repeat(4, 1fr); }
+#TubeFinPage .tf-Large { grid-template-columns: repeat(3, 1fr); }
+#TubeFinPage :is(.tf-Wide, .tf-Large, .tf-List) i { aspect-ratio: 16 / 9; }
+#TubeFinPage .tf-List span { align-items: center; display: grid; gap: .6em; grid-template-columns: 26% 1fr; }
 #TubeFinPage input[type=color] { background: none; border: 0; height: 2.4em; padding: 0; width: 4em; }
 </style>
 <div data-role="content"><div class="content-primary">
@@ -71,7 +86,16 @@
     <p class="fieldDescription" data-t="smartHelp"></p>
     <div id="tfSmart"></div>
     <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddSmart"><span data-t="addSmart"></span></button></div>
+    <h4 data-t="groups"></h4>
+    <p class="fieldDescription" data-t="groupsHelp"></p>
+    <div id="tfGroups"></div>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddGroup"><span data-t="addGroup"></span></button></div>
   </div>
+  <fieldset>
+    <legend data-t="layout"></legend>
+    <div class="fieldDescription" data-t="layoutHelp"></div>
+    <div class="tf-layouts" id="tfLayouts"></div>
+  </fieldset>
 
   <details class="tf-card"><summary><strong data-t="advanced"></strong></summary>
     <p class="fieldDescription" data-t="advancedHelp"></p>
