@@ -1,0 +1,475 @@
+[
+  {
+    "Name": "Programming",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "programmazione",
+      "programmare",
+      "programmatore",
+      "programmatori",
+      "coding",
+      "python",
+      "javascript",
+      "typescript",
+      "flutter",
+      "c#",
+      "c++",
+      ".net",
+      "sviluppatore",
+      "sviluppatori",
+      "software engineer*",
+      "algoritmo",
+      "algoritmi",
+      "claude code"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Technology",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "informatica",
+      "linux",
+      "windows",
+      "ubuntu",
+      "android",
+      "iphone",
+      "smartphone",
+      "software",
+      "hardware",
+      "computer",
+      "cybersecurity",
+      "hacker",
+      "hacking",
+      "tecnologia",
+      "open source"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Homelab and networking",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "homelab",
+      "home lab",
+      "proxmox",
+      "nas",
+      "docker",
+      "kubernetes",
+      "self hosted",
+      "self hosting",
+      "self-hosted",
+      "raspberry pi",
+      "networking",
+      "router",
+      "firewall",
+      "dns",
+      "vpn",
+      "server"
+    ],
+    "Exclude": [
+      "minecraft"
+    ]
+  },
+  {
+    "Name": "Artificial intelligence",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "ai",
+      "ia",
+      "intelligenza artificiale",
+      "artificial intelligence",
+      "chatgpt",
+      "gpt",
+      "openai",
+      "claude",
+      "gemini",
+      "llm",
+      "machine learning",
+      "deep learning",
+      "neural network*",
+      "reti neurali"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Mathematics",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "matematic*",
+      "math",
+      "maths",
+      "mathematics",
+      "algebra",
+      "geometria",
+      "geometry",
+      "calculus",
+      "analisi 1",
+      "analisi 2",
+      "integrali",
+      "derivate",
+      "equazioni",
+      "equations",
+      "teorema",
+      "trigonometr*"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Science",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "fisica",
+      "physics",
+      "scienza",
+      "scienze",
+      "science",
+      "astronomia",
+      "astronomy",
+      "spazio",
+      "universo",
+      "nasa",
+      "chimica",
+      "chemistry",
+      "biologia",
+      "biology",
+      "quantistic*",
+      "quantum",
+      "termodinamica",
+      "elettromagnetismo",
+      "evoluzione",
+      "vulcano",
+      "terremoto"
+    ],
+    "Exclude": [
+      "attivita fisica",
+      "forma fisica",
+      "data science",
+      "computer science"
+    ]
+  },
+  {
+    "Name": "Learning",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "metodo di studio",
+      "studiare",
+      "studenti",
+      "apprendimento",
+      "memorizzare",
+      "memorizzazione",
+      "memoria",
+      "how to study",
+      "studying",
+      "study tips",
+      "learning techniques",
+      "active recall",
+      "spaced repetition"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Productivity",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "produttivita",
+      "productivity",
+      "obsidian",
+      "notion",
+      "second brain",
+      "note taking",
+      "note-taking",
+      "pkm",
+      "time management",
+      "gestione del tempo",
+      "deep work",
+      "procrastina*"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "English",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "learn english",
+      "english grammar",
+      "english listening",
+      "english vocabulary",
+      "imparare inglese",
+      "imparare l'inglese",
+      "corso di inglese",
+      "grammatica inglese"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Psychology and personal growth",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "psicologia",
+      "psicologo",
+      "psicoterapia",
+      "psychology",
+      "crescita personale",
+      "self improvement",
+      "ansia",
+      "anxiety",
+      "autostima",
+      "meditazione",
+      "mindfulness",
+      "abitudini",
+      "habits",
+      "motivazione"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Health and fitness",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Sports"
+    ],
+    "Keywords": [
+      "palestra",
+      "allenamento",
+      "workout",
+      "fitness",
+      "ipertrofia",
+      "dieta",
+      "nutrizione",
+      "nutrition",
+      "sonno",
+      "salute",
+      "calcio",
+      "football",
+      "sport",
+      "running"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Finance",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "finanza",
+      "finance",
+      "investire",
+      "investimenti",
+      "investing",
+      "etf",
+      "bitcoin",
+      "crypto",
+      "criptovalute",
+      "blockchain",
+      "borsa",
+      "risparmio",
+      "trading",
+      "inflazione"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Culture and society",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "News & Politics",
+      "Nonprofits & Activism"
+    ],
+    "Keywords": [
+      "filosofia",
+      "philosophy",
+      "storia antica",
+      "storia romana",
+      "medioevo",
+      "archeologia",
+      "religione",
+      "religion",
+      "geopolitica",
+      "letteratura",
+      "news",
+      "notizie",
+      "documentario",
+      "documentary",
+      "politica",
+      "politics"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Gaming",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Gaming"
+    ],
+    "Keywords": [
+      "videogiochi",
+      "videogioco",
+      "videogames",
+      "gameplay",
+      "gaming",
+      "playstation",
+      "ps5",
+      "xbox",
+      "nintendo",
+      "steam",
+      "minecraft"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Makers, cars and DIY",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Autos & Vehicles"
+    ],
+    "Keywords": [
+      "restauro",
+      "officina",
+      "motore",
+      "car repair",
+      "fai da te",
+      "stampa 3d",
+      "3d printing",
+      "trattore",
+      "auto",
+      "moto",
+      "car review",
+      "woodworking",
+      "arduino"
+    ],
+    "Exclude": [
+      "motore di ricerca"
+    ]
+  },
+  {
+    "Name": "Business and marketing",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "marketing",
+      "personal brand",
+      "startup",
+      "imprenditore",
+      "imprenditori",
+      "imprenditoria",
+      "business"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Design",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [],
+    "Keywords": [
+      "photoshop",
+      "illustrator",
+      "figma",
+      "blender",
+      "graphic design",
+      "redesign"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Music",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Music"
+    ],
+    "Keywords": [
+      "sintetizzatore",
+      "synth",
+      "chitarra",
+      "pianoforte",
+      "music production",
+      "music video",
+      "official video",
+      "concerto",
+      "concert",
+      "album"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Travel",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Travel & Events"
+    ],
+    "Keywords": [
+      "viaggio",
+      "viaggi",
+      "viaggiare",
+      "travel",
+      "vlog di viaggio"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Entertainment",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Entertainment",
+      "Comedy",
+      "Film & Animation"
+    ],
+    "Keywords": [
+      "comedy",
+      "sketch",
+      "trailer",
+      "film"
+    ],
+    "Exclude": []
+  },
+  {
+    "Name": "Tutorials",
+    "Channels": [],
+    "Playlists": [],
+    "Genres": [
+      "Howto & Style"
+    ],
+    "Keywords": [
+      "tutorial",
+      "guida completa",
+      "corso",
+      "passo passo",
+      "per principianti",
+      "for beginners",
+      "crash course"
+    ],
+    "Exclude": [
+      "in corso"
+    ]
+  }
+]

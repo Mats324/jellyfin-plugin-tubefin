@@ -1,0 +1,7 @@
+output/
+data/
+dist/
+__pycache__/
+.venv/
+bin/
+obj/
