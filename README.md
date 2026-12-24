@@ -44,11 +44,11 @@ https://github.com/Mats324/jellyfin-plugin-tubefin/releases/latest/download/mani
 
 ## First use
 
-1. Open *Dashboard → TubeFin* and choose the libraries that hold YouTube videos.
-2. Press **Load starter categories**. They recognize common topics; your own channels make them much better.
-3. Press **Preview**. Nothing is changed yet. Channels without a category are listed, and each can be assigned from there.
-4. Press **Organize now**.
-5. Turn on **automatic mode** to organize new videos after every library scan.
+1. Open *Dashboard → TubeFin* and, in **General**, choose the libraries that hold YouTube videos.
+2. In **Categories**, press **Load starter categories**. They recognize common topics; your own channels make them much better.
+3. Open **Preview**. Nothing is changed yet. Channels without a category are listed, and each can be assigned from there.
+4. Press **Save and organize**.
+5. In **General**, turn on the automation to organize new videos after every library scan.
 
 ## How rules work
 
@@ -61,7 +61,7 @@ https://github.com/Mats324/jellyfin-plugin-tubefin/releases/latest/download/mani
 
 Case and accents do not matter. Keywords match whole words, and a final `*` accepts any ending: `math*` finds *maths* and *mathematics*.
 
-*Export everything* keeps a copy of the categories. *Export to share* leaves out channels and playlists, which tell what you watch.
+*Export to share* saves the categories to a file and leaves out channels and playlists, which tell what you watch.
 
 ## What you can change
 
@@ -73,14 +73,14 @@ Case and accents do not matter. Keywords match whole words, and a final `*` acce
 - **Layout of collections:** Jellyfin's own, wide grid, large grid with full titles, or list. See [Layout](#layout).
 - **Channels to leave alone:** they get their original data back.
 
-Changes apply from the next run, without restarting Jellyfin.
+Changes apply from the next run, without restarting Jellyfin. *Data and privacy* can save all the settings to a file and load them again.
 
 ## Layout
 
 Jellyfin has no setting for the shape of videos inside collections, so TubeFin adds a marked block to the custom CSS of the server and leaves the rest of it alone. This means that:
 
 - it applies to every collection that holds episodes or videos, for all users
-- it works in the web client and in the apps based on it, not in apps with their own design, such as those for TV
+- it works in the web client and in the apps based on it, not in apps with their own design, such as those for TV. In Moonfin, the *Classic* style of its details page shows episodes wide
 - a change shows up after about a minute, once the page is reloaded
 
 Choosing *Jellyfin's own*, restoring the originals or uninstalling the plugin removes the block.

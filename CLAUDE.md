@@ -20,7 +20,7 @@ To release, raise `<Version>` in the plugin's csproj and push the matching tag, 
 
 - `Core/` has no Jellyfin dependency. `Planner.Build(library, state, options)` returns a `Plan` and writes nothing. Rules are in `Classifier`, per-item values in `Metadata`, and the data that cannot be computed again in `StateStore` (`<data>/tubefin/state.json`, outside the plugin folder that updates replace).
 - `Server/` reads the library, carries out the plan (`Organizer`, one operation at a time) and holds the API for the settings page. Originals are saved before each batch is written.
-- `Web/` is the settings page. All its text is in `strings` in `config.js`, in English and Italian.
+- `Web/` is the settings page. Its tabs follow the user's path: what to work on, rules, results, preview, data. Destructive actions stay in the last one, away from Save. All its text is in `strings` in `config.js`, in English and Italian.
 
 ## Rules that are easy to break
 

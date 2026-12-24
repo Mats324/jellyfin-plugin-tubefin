@@ -2,10 +2,12 @@
 <style>
 #TubeFinPage .tf-row { display: flex; flex-wrap: wrap; gap: .8em; align-items: center; margin: 1em 0; }
 #TubeFinPage .tf-row > * { margin: 0; }
-#TubeFinPage .tf-indent { margin-inline-start: 2.6em; max-width: 24em; }
+#TubeFinPage .tf-indent { margin-inline-start: 2.6em; max-width: 30em; }
 #TubeFinPage details.tf-card { background: rgba(128, 128, 128, .13); border-radius: .3em; margin: .5em 0; padding: .2em 1em; }
 #TubeFinPage details.tf-card > summary { cursor: pointer; padding: .7em 0; }
-#TubeFinPage details.tf-card textarea { width: 100%; box-sizing: border-box; }
+#TubeFinPage textarea { box-sizing: border-box; display: block; width: 100%; }
+/* Keeps the button bar in one place when switching between short and long tabs. */
+#TubeFinPage [role=tabpanel] { min-height: calc(100vh - 24em); }
 #TubeFinPage .tf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: .6em; margin: 1em 0; }
 #TubeFinPage .tf-stats > div { background: rgba(128, 128, 128, .13); border-radius: .3em; padding: .8em 1em; }
 #TubeFinPage .tf-stats b { display: block; font-size: 1.6em; }
@@ -17,6 +19,10 @@
 /* Jellyfin hides the overflow here, which would keep the button bar from sticking. */
 #TubeFinPage > [data-role=content] { overflow: visible; }
 #TubeFinPage .tf-bar { background: rgba(32, 32, 32, .97); bottom: 0; padding: .2em 1em; position: sticky; z-index: 2; }
+@media (max-width: 40em) {
+    #TubeFinPage .tf-bar .tf-row { gap: .4em; margin: .4em 0; }
+    #TubeFinPage .tf-bar button { font-size: .85em; padding: .7em .8em; }
+}
 #TubeFinPage .tf-off > summary { opacity: .55; }
 #TubeFinPage fieldset { border: 0; margin: 1.5em 0; min-width: 0; padding: 0; }
 #TubeFinPage legend { font-weight: bold; padding: 0; }
@@ -34,101 +40,173 @@
 #TubeFinPage :is(.tf-Wide, .tf-Large, .tf-List) i { aspect-ratio: 16 / 9; }
 #TubeFinPage .tf-List span { align-items: center; display: grid; gap: .6em; grid-template-columns: 26% 1fr; }
 #TubeFinPage input[type=color] { background: none; border: 0; height: 2.4em; padding: 0; width: 4em; }
+#TubeFinPage .tf-tabs { border-bottom: 1px solid rgba(128, 128, 128, .4); display: flex; margin: 1em 0; overflow-x: auto; }
+#TubeFinPage .tf-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: inherit; cursor: pointer; flex: none; font: inherit; opacity: .75; padding: .8em 1em; }
+#TubeFinPage .tf-tabs button[aria-selected=true] { border-color: #00a4dc; font-weight: bold; opacity: 1; }
+#TubeFinPage .tf-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+#TubeFinPage section { border-bottom: 1px solid rgba(128, 128, 128, .25); padding: .4em 0 1.4em; }
+#TubeFinPage section:last-child { border: 0; }
+#TubeFinPage section > h3 { margin: 1em 0 .4em; }
+#TubeFinPage .fieldDescription { margin: .3em 0 1em; }
+#TubeFinPage #tfSetup li { margin: .4em 0; }
+#TubeFinPage #tfSetup li.tf-done { opacity: .6; text-decoration: line-through; }
 </style>
 <div data-role="content"><div class="content-primary">
-<form id="tfForm">
+<form id="tfForm" novalidate>
   <div class="sectionTitleContainer"><h2 class="sectionTitle">TubeFin</h2></div>
   <p data-t="intro"></p>
-
-  <h3 data-t="libraries"></h3>
-  <p class="fieldDescription" data-t="librariesHelp"></p>
-  <div id="tfLibraries"></div>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="IncludeOtherVideos"><span data-t="IncludeOtherVideos"></span></label>
-  <div class="inputContainer"><label for="IgnoredChannels" data-t="IgnoredChannels"></label><textarea is="emby-textarea" id="IgnoredChannels" rows="3" class="emby-textarea"></textarea></div>
-
-  <h3 data-t="categories"></h3>
-  <p class="fieldDescription" data-t="categoriesHelp"></p>
-  <div class="inputContainer" id="tfSearchBox"><label for="tfSearch" data-t="search"></label><input is="emby-input" type="search" id="tfSearch"></div>
-  <div id="tfCategories"></div>
-  <div class="tf-row">
-    <button is="emby-button" type="button" class="raised" id="tfAdd"><span data-t="addCategory"></span></button>
-    <button is="emby-button" type="button" class="raised" id="tfPreset"><span data-t="loadPreset"></span></button>
-    <button is="emby-button" type="button" class="raised" id="tfImport"><span data-t="importRules"></span></button>
-    <button is="emby-button" type="button" class="raised" id="tfBackup"><span data-t="exportBackup"></span></button>
-    <button is="emby-button" type="button" class="raised" id="tfShare"><span data-t="exportShare"></span></button>
-    <input type="file" id="tfFile" accept=".json,application/json" hidden>
-  </div>
-  <p class="fieldDescription" data-t="exportHelp"></p>
-
-  <h3 data-t="changes"></h3>
-  <p class="fieldDescription" data-t="changesHelp"></p>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CleanTitles"><span data-t="CleanTitles"></span></label>
-  <div class="tf-indent" data-needs="CleanTitles"><div class="inputContainer"><label for="TitleRemovals" data-t="TitleRemovals"></label><textarea is="emby-textarea" id="TitleRemovals" rows="3" class="emby-textarea"></textarea></div></div>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CleanDescriptions"><span data-t="CleanDescriptions"></span></label>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="SetGenres"><span data-t="SetGenres"></span></label>
-  <div class="tf-indent" data-needs="SetGenres"><label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="KeepOriginalGenres"><span data-t="KeepOriginalGenres"></span></label></div>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="ReduceTags"><span data-t="ReduceTags"></span></label>
-  <div class="tf-indent" data-needs="ReduceTags">
-    <div class="inputContainer"><label for="MinTagChannels" data-t="MinTagChannels"></label><input is="emby-input" type="number" id="MinTagChannels" min="1" max="100" required></div>
-    <div class="inputContainer"><label for="MaxTags" data-t="MaxTags"></label><input is="emby-input" type="number" id="MaxTags" min="0" max="100" required></div>
-    <div class="inputContainer"><label for="AlwaysKeepTags" data-t="AlwaysKeepTags"></label><textarea is="emby-textarea" id="AlwaysKeepTags" rows="3" class="emby-textarea"></textarea></div>
-    <div class="inputContainer"><label for="NeverKeepTags" data-t="NeverKeepTags"></label><textarea is="emby-textarea" id="NeverKeepTags" rows="3" class="emby-textarea"></textarea></div>
+  <div class="tf-tabs" role="tablist" id="tfTabs">
+    <button type="button" role="tab" id="tfTabGeneral" aria-controls="tfPanelGeneral" data-t="tabGeneral"></button>
+    <button type="button" role="tab" id="tfTabCategories" aria-controls="tfPanelCategories" data-t="tabCategories"></button>
+    <button type="button" role="tab" id="tfTabDetails" aria-controls="tfPanelDetails" data-t="tabDetails"></button>
+    <button type="button" role="tab" id="tfTabCollections" aria-controls="tfPanelCollections" data-t="tabCollections"></button>
+    <button type="button" role="tab" id="tfTabPreview" aria-controls="tfPanelPreview" data-t="tabPreview"></button>
+    <button type="button" role="tab" id="tfTabData" aria-controls="tfPanelData" data-t="tabData"></button>
   </div>
 
-  <h3 data-t="collections"></h3>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CreateCollections"><span data-t="CreateCollections"></span></label>
-  <div class="tf-indent" data-needs="CreateCollections">
-    <div class="inputContainer"><label for="CollectionPrefix" data-t="CollectionPrefix"></label><input is="emby-input" type="text" id="CollectionPrefix" maxlength="50"></div>
-    <div class="selectContainer"><label class="selectLabel" for="CoverStyle" data-t="CoverStyle"></label><select is="emby-select" id="CoverStyle" class="emby-select-withcolor emby-select"><option value="Collage" data-t="coverCollage"></option><option value="Color" data-t="coverColor"></option><option value="None" data-t="coverNone"></option></select><div class="fieldDescription" data-t="coverHelp"></div></div>
-  </div>
-  <div data-needs="CreateCollections">
-    <h4 data-t="smart"></h4>
-    <p class="fieldDescription" data-t="smartHelp"></p>
-    <div id="tfSmart"></div>
-    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddSmart"><span data-t="addSmart"></span></button></div>
-    <h4 data-t="groups"></h4>
-    <p class="fieldDescription" data-t="groupsHelp"></p>
-    <div id="tfGroups"></div>
-    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddGroup"><span data-t="addGroup"></span></button></div>
-  </div>
-  <fieldset>
-    <legend data-t="layout"></legend>
-    <div class="fieldDescription" data-t="layoutHelp"></div>
-    <div class="tf-layouts" id="tfLayouts"></div>
-  </fieldset>
+<div role="tabpanel" id="tfPanelGeneral" aria-labelledby="tfTabGeneral" hidden>
+  <section id="tfSetup" hidden>
+    <h3 data-t="setup"></h3>
+    <ol><li data-t="setupLibrary"></li><li data-t="setupCategories"></li><li data-t="setupPreview"></li><li data-t="setupRun"></li></ol>
+  </section>
+  <section>
+    <h3 data-t="libraries"></h3>
+    <p class="fieldDescription" data-t="librariesHelp"></p>
+    <div id="tfLibraries"></div>
+  </section>
+  <section>
+    <h3 data-t="automatic"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="AutoRun"><span data-t="AutoRun"></span></label>
+    <p class="fieldDescription" data-t="autoRunHelp"></p>
+  </section>
+  <section>
+    <h3 data-t="exceptions"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="IncludeOtherVideos"><span data-t="IncludeOtherVideos"></span></label>
+    <div class="inputContainer"><label for="IgnoredChannels" data-t="IgnoredChannels"></label><textarea is="emby-textarea" id="IgnoredChannels" rows="3" class="emby-textarea"></textarea></div>
+  </section>
+</div>
 
-  <details class="tf-card"><summary><strong data-t="advanced"></strong></summary>
+<div role="tabpanel" id="tfPanelCategories" aria-labelledby="tfTabCategories" hidden>
+  <section>
+    <h3 data-t="categories"></h3>
+    <p class="fieldDescription" data-t="categoriesHelp"></p>
+    <div class="inputContainer" id="tfSearchBox"><label for="tfSearch" data-t="search"></label><input is="emby-input" type="search" id="tfSearch"></div>
+    <div id="tfCategories"></div>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAdd"><span data-t="addCategory"></span></button><button is="emby-button" type="button" class="raised" id="tfPreset"><span data-t="loadPreset"></span></button></div>
+  </section>
+  <section>
+    <h3 data-t="scoring"></h3>
+    <details class="tf-card"><summary data-t="scoringOpen"></summary>
     <p class="fieldDescription" data-t="advancedHelp"></p>
+    <div class="inputContainer"><label for="Threshold" data-t="Threshold"></label><input is="emby-input" type="number" id="Threshold" min="1" max="1000" required></div>
     <div class="inputContainer"><label for="TitlePoints" data-t="TitlePoints"></label><input is="emby-input" type="number" id="TitlePoints" min="0" max="100" required></div>
     <div class="inputContainer"><label for="TagPoints" data-t="TagPoints"></label><input is="emby-input" type="number" id="TagPoints" min="0" max="100" required></div>
     <div class="inputContainer"><label for="DescriptionPoints" data-t="DescriptionPoints"></label><input is="emby-input" type="number" id="DescriptionPoints" min="0" max="100" required></div>
-    <div class="inputContainer"><label for="Threshold" data-t="Threshold"></label><input is="emby-input" type="number" id="Threshold" min="1" max="1000" required></div>
     <div class="inputContainer"><label for="DescriptionLength" data-t="DescriptionLength"></label><input is="emby-input" type="number" id="DescriptionLength" min="0" max="10000" required></div>
     <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfDefaults"><span data-t="defaults"></span></button></div>
-  </details>
+    </details>
+  </section>
+  <section>
+    <h3 data-t="shareCategories"></h3>
+    <p class="fieldDescription" data-t="exportHelp"></p>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfImport"><span data-t="importRules"></span></button><button is="emby-button" type="button" class="raised" id="tfExport"><span data-t="exportRules"></span></button><button is="emby-button" type="button" class="raised" id="tfShare"><span data-t="exportShare"></span></button></div>
+    <input type="file" id="tfFile" accept=".json,application/json" hidden>
+  </section>
+</div>
 
-  <details class="tf-card"><summary><strong data-t="privacy"></strong></summary>
+<div role="tabpanel" id="tfPanelDetails" aria-labelledby="tfTabDetails" hidden>
+  <p class="fieldDescription" data-t="changesHelp"></p>
+  <section>
+    <h3 data-t="titles"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CleanTitles"><span data-t="CleanTitles"></span></label>
+    <div class="tf-indent" data-needs="CleanTitles"><div class="inputContainer"><label for="TitleRemovals" data-t="TitleRemovals"></label><textarea is="emby-textarea" id="TitleRemovals" rows="3" class="emby-textarea"></textarea></div></div>
+  </section>
+  <section>
+    <h3 data-t="descriptions"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CleanDescriptions"><span data-t="CleanDescriptions"></span></label>
+  </section>
+  <section>
+    <h3 data-t="genres"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="SetGenres"><span data-t="SetGenres"></span></label>
+    <div class="tf-indent" data-needs="SetGenres"><label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="KeepOriginalGenres"><span data-t="KeepOriginalGenres"></span></label></div>
+  </section>
+  <section>
+    <h3 data-t="tags"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="ReduceTags"><span data-t="ReduceTags"></span></label>
+    <div class="tf-indent" data-needs="ReduceTags"><div class="inputContainer"><label for="MinTagChannels" data-t="MinTagChannels"></label><input is="emby-input" type="number" id="MinTagChannels" min="1" max="100" required></div><div class="inputContainer"><label for="MaxTags" data-t="MaxTags"></label><input is="emby-input" type="number" id="MaxTags" min="0" max="100" required></div><div class="inputContainer"><label for="AlwaysKeepTags" data-t="AlwaysKeepTags"></label><textarea is="emby-textarea" id="AlwaysKeepTags" rows="3" class="emby-textarea"></textarea></div><div class="inputContainer"><label for="NeverKeepTags" data-t="NeverKeepTags"></label><textarea is="emby-textarea" id="NeverKeepTags" rows="3" class="emby-textarea"></textarea></div></div>
+  </section>
+</div>
+
+<div role="tabpanel" id="tfPanelCollections" aria-labelledby="tfTabCollections" hidden>
+  <section>
+    <h3 data-t="creation"></h3>
+    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="CreateCollections"><span data-t="CreateCollections"></span></label>
+    <p class="fieldDescription" data-t="creationHelp"></p>
+  </section>
+  <section data-needs="CreateCollections">
+    <h3 data-t="appearance"></h3>
+    <div class="inputContainer"><label for="CollectionPrefix" data-t="CollectionPrefix"></label><input is="emby-input" type="text" id="CollectionPrefix" maxlength="50"></div>
+    <div class="selectContainer"><label class="selectLabel" for="CoverStyle" data-t="CoverStyle"></label><select is="emby-select" id="CoverStyle" class="emby-select-withcolor emby-select"><option value="Collage" data-t="coverCollage"></option><option value="Color" data-t="coverColor"></option><option value="None" data-t="coverNone"></option></select><div class="fieldDescription" data-t="coverHelp"></div></div>
+  </section>
+  <section data-needs="CreateCollections">
+    <h3 data-t="smart"></h3>
+    <p class="fieldDescription" data-t="smartHelp"></p>
+    <div id="tfSmart"></div>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddSmart"><span data-t="addSmart"></span></button></div>
+  </section>
+  <section data-needs="CreateCollections">
+    <h3 data-t="groups"></h3>
+    <p class="fieldDescription" data-t="groupsHelp"></p>
+    <div id="tfGroups"></div>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfAddGroup"><span data-t="addGroup"></span></button></div>
+  </section>
+  <section>
+    <fieldset>
+      <legend><h3 data-t="layout"></h3></legend>
+      <div class="fieldDescription" data-t="layoutHelp"></div>
+      <div class="tf-layouts" id="tfLayouts"></div>
+    </fieldset>
+  </section>
+</div>
+
+<div role="tabpanel" id="tfPanelPreview" aria-labelledby="tfTabPreview" hidden>
+  <p class="fieldDescription" data-t="previewHelp"></p>
+  <div id="tfResult"></div>
+</div>
+
+<div role="tabpanel" id="tfPanelData" aria-labelledby="tfTabData" hidden>
+  <section>
+    <h3 data-t="privacy"></h3>
     <p data-t="privacyText"></p>
     <div class="inputContainer"><label for="KeepRemovedDays" data-t="KeepRemovedDays"></label><input is="emby-input" type="number" id="KeepRemovedDays" min="0" max="3650" required></div>
+  </section>
+  <section>
+    <h3 data-t="backup"></h3>
+    <p class="fieldDescription" data-t="backupHelp"></p>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised" id="tfBackup"><span data-t="backupSave"></span></button><button is="emby-button" type="button" class="raised" id="tfLoadBackup"><span data-t="backupLoad"></span></button></div>
+  </section>
+  <section>
+    <h3 data-t="restore"></h3>
+    <p class="fieldDescription" data-t="restoreHelp"></p>
+    <div class="tf-row"><button is="emby-button" type="button" class="raised button-delete" id="tfRestore"><span data-t="restore"></span></button></div>
+  </section>
+  <section>
+    <h3 data-t="eraseTitle"></h3>
+    <p class="fieldDescription" data-t="eraseHelp"></p>
     <div class="tf-row"><button is="emby-button" type="button" class="raised button-delete" id="tfErase"><span data-t="erase"></span></button></div>
-  </details>
-
-  <h3 data-t="automatic"></h3>
-  <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="AutoRun"><span data-t="AutoRun"></span></label>
-  <p class="fieldDescription" data-t="autoRunHelp"></p>
+  </section>
+</div>
 
   <div class="tf-bar">
     <div class="tf-row">
-      <button is="emby-button" type="submit" class="raised button-submit"><span data-t="save"></span></button>
-      <button is="emby-button" type="button" class="raised" id="tfPreview"><span data-t="preview"></span></button>
+      <button is="emby-button" type="submit" class="raised button-submit" id="tfSave"><span data-t="save"></span></button>
+      <button is="emby-button" type="button" class="raised" id="tfDiscard"><span data-t="discard"></span></button>
       <button is="emby-button" type="button" class="raised" id="tfRun"><span data-t="run"></span></button>
-      <button is="emby-button" type="button" class="raised button-delete" id="tfRestore"><span data-t="restore"></span></button>
       <span id="tfDirty" data-t="unsaved" hidden></span>
     </div>
     <div id="tfStatus" role="status" aria-live="polite"></div>
     <progress id="tfProgress" max="100" value="0" hidden></progress>
   </div>
-  <div id="tfResult"></div>
 </form>
 </div></div>
 </div>

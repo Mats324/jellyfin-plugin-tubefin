@@ -44,11 +44,11 @@ https://github.com/Mats324/jellyfin-plugin-tubefin/releases/latest/download/mani
 
 ## Primo utilizzo
 
-1. Apri *Dashboard → TubeFin* e scegli le librerie con i video di YouTube.
-2. Premi **Carica categorie iniziali**. Riconoscono gli argomenti comuni; con i tuoi canali migliorano molto.
-3. Premi **Anteprima**. Non cambia ancora nulla. Trovi l'elenco dei canali senza categoria e puoi assegnarli da lì.
-4. Premi **Organizza ora**.
-5. Attiva la **modalità automatica** per organizzare i video nuovi dopo ogni scansione.
+1. Apri *Dashboard → TubeFin* e, in **Generale**, scegli le librerie con i video di YouTube.
+2. In **Categorie** premi **Carica categorie iniziali**. Riconoscono gli argomenti comuni; con i tuoi canali migliorano molto.
+3. Apri **Anteprima**. Non cambia ancora nulla. Trovi l'elenco dei canali senza categoria e puoi assegnarli da lì.
+4. Premi **Salva e organizza**.
+5. In **Generale** attiva l'automazione per organizzare i video nuovi dopo ogni scansione.
 
 ## Come funzionano le regole
 
@@ -61,7 +61,7 @@ https://github.com/Mats324/jellyfin-plugin-tubefin/releases/latest/download/mani
 
 Maiuscole e accenti non contano. Le parole chiave valgono come parole intere; un `*` finale accetta ogni desinenza: `matematic*` trova *matematica* e *matematici*.
 
-*Esporta tutto* conserva una copia delle categorie. *Esporta per condividere* lascia fuori canali e playlist, che rivelano cosa guardi.
+*Esporta per condividere* salva le categorie in un file e lascia fuori canali e playlist, che rivelano cosa guardi.
 
 ## Cosa puoi cambiare
 
@@ -73,14 +73,14 @@ Maiuscole e accenti non contano. Le parole chiave valgono come parole intere; un
 - **Aspetto delle raccolte:** originale di Jellyfin, griglia larga, griglia grande con titoli interi, oppure elenco. Vedi [Aspetto](#aspetto).
 - **Canali da lasciare stare:** riprendono i dati originali.
 
-Le modifiche valgono dalla prossima esecuzione, senza riavviare Jellyfin.
+Le modifiche valgono dalla prossima esecuzione, senza riavviare Jellyfin. In *Dati e privacy* puoi salvare tutte le impostazioni in un file e ricaricarle.
 
 ## Aspetto
 
 Jellyfin non ha un'impostazione per la forma dei video nelle raccolte, quindi TubeFin aggiunge un blocco riconoscibile al CSS personalizzato del server, senza toccare il resto. Di conseguenza:
 
 - vale per ogni raccolta che contiene episodi o video, per tutti gli utenti
-- funziona nel sito web di Jellyfin e nelle app basate su di esso, non in quelle con grafica propria, come le app per TV
+- funziona nel sito web di Jellyfin e nelle app basate su di esso, non in quelle con grafica propria, come le app per TV. In Moonfin, lo stile *Classica* della pagina dettagli mostra gli episodi larghi
 - una modifica si vede dopo circa un minuto, ricaricando la pagina
 
 Se scegli *Originale di Jellyfin*, ripristini gli originali o disinstalli il plugin, il blocco viene tolto.
