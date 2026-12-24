@@ -158,7 +158,7 @@ public sealed class Organizer(LibraryReader reader, CollectionWriter collections
 
         ForgetRemoved(state, options.KeepRemovedDays);
         report(90);
-        errors.AddRange(await collections.Sync(plan, state, options.CoverStyle, cancellationToken).ConfigureAwait(false));
+        errors.AddRange(await collections.Sync(plan, state, options, cancellationToken).ConfigureAwait(false));
         store.Save(state);
         report(100);
         return (changed, plan.Videos);
@@ -245,6 +245,8 @@ public sealed class Organizer(LibraryReader reader, CollectionWriter collections
         {
             await collections.Remove(name, state).ConfigureAwait(false);
         }
+
+        await collections.RemoveOtherCovers(state).ConfigureAwait(false);
 
         store.Save(state);
         report(100);

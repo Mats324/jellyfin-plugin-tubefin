@@ -47,6 +47,9 @@ public class PluginConfiguration : BasePluginConfiguration, IOrganizerOptions
 
     public CoverStyle CoverStyle { get; set; } = CoverStyle.Collage;
 
+    /// <summary>Gets or sets a value indicating whether to draw the missing covers of other collections with YouTube videos.</summary>
+    public bool CoverOthers { get; set; }
+
     public CollectionLayout CollectionLayout { get; set; } = CollectionLayout.Original;
 
     public SmartCollection[] SmartCollections { get; set; } = [];

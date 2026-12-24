@@ -109,6 +109,10 @@ public static partial class Text
         return match.Success ? match.Groups[1].Value.Trim() : null;
     }
 
+    /// <summary>The name to draw on a cover, without the "YouTube:" that the FaserF plugin puts before its collections.</summary>
+    public static string CollectionTitle(string name)
+        => name.StartsWith("YouTube: ", StringComparison.Ordinal) && name[9..].Trim() is { Length: > 0 } title ? title : name;
+
     public static string? ChannelFromFolder(string folder)
     {
         var match = ChannelFolder().Match(folder);

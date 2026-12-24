@@ -69,6 +69,7 @@ Maiuscole e accenti non contano. Le parole chiave valgono come parole intere; un
 - **Titoli e descrizioni:** frasi da togliere, come *(Official Video)*.
 - **Generi e tag:** tenere anche i generi di YouTube, tag da tenere o togliere sempre, quanti e quanto diffusi.
 - **Raccolte:** un testo davanti ai nomi, copertine con miniature, solo a colori o assenti, e quante raccolte per data vuoi.
+- **Copertine per le altre raccolte:** se vuoi, TubeFin disegna anche quelle mancanti nelle raccolte create da te o da altri plugin, se contengono video di YouTube.
 - **Gruppi:** raccolte che ne contengono altre, come cartelle. Jellyfin elenca comunque anche quelle interne nella pagina Collezioni.
 - **Aspetto delle raccolte:** originale di Jellyfin, griglia larga, griglia grande con titoli interi, oppure elenco. Vedi [Aspetto](#aspetto).
 - **Canali da lasciare stare:** riprendono i dati originali.

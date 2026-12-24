@@ -141,6 +141,9 @@ public sealed class PluginState
     public Dictionary<string, ManualEdits> Manual { get; set; } = [];
 
     public Dictionary<string, CollectionRecord> Collections { get; set; } = [];
+
+    /// <summary>Gets or sets the covers drawn for collections that are not the plugin's.</summary>
+    public Dictionary<Guid, CollectionRecord> OtherCovers { get; set; } = [];
 }
 
 /// <summary>A library item as read from Jellyfin.</summary>

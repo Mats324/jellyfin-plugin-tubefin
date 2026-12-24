@@ -69,6 +69,7 @@ Case and accents do not matter. Keywords match whole words, and a final `*` acce
 - **Titles and descriptions:** phrases to remove, such as *(Official Video)*.
 - **Genres and tags:** keep the YouTube genres too, tags to keep or remove always, how many, how common they must be.
 - **Collections:** a text in front of the names, covers with thumbnails, with color only, or none, and any number of collections by date.
+- **Covers for other collections:** optionally, TubeFin also draws the missing covers of collections made by you or by other plugins, if they hold YouTube videos.
 - **Groups:** collections that hold other collections, like folders. Jellyfin still lists the inner ones on its Collections page too.
 - **Layout of collections:** Jellyfin's own, wide grid, large grid with full titles, or list. See [Layout](#layout).
 - **Channels to leave alone:** they get their original data back.

@@ -50,6 +50,12 @@ public class TextTests
         Assert.Equal(string.Empty, Text.CleanDescription(null));
     }
 
+    [Theory]
+    [InlineData("YouTube: Chess openings", "Chess openings")]
+    [InlineData("YouTube: ", "YouTube: ")]
+    [InlineData("My YouTube: list", "My YouTube: list")]
+    public void ShortensCollectionTitles(string name, string expected) => Assert.Equal(expected, Text.CollectionTitle(name));
+
     [Fact]
     public void ReadsFolders()
     {

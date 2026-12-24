@@ -15,8 +15,9 @@ namespace Jellyfin.Plugin.TubeFin.Server;
 public sealed class CollectionWriter(
     ILibraryManager library, ICollectionManager collections, IProviderManager providers, ILogger<CollectionWriter> logger)
 {
-    public async Task<List<string>> Sync(Plan plan, PluginState state, CoverStyle covers, CancellationToken cancellationToken)
+    public async Task<List<string>> Sync(Plan plan, PluginState state, PluginConfiguration options, CancellationToken cancellationToken)
     {
+        var covers = options.CoverStyle;
         var errors = new List<string>();
         foreach (var name in state.Collections.Keys.Except(plan.Collections.Keys).ToList())
         {
@@ -32,18 +33,39 @@ public sealed class CollectionWriter(
                 var box = await SyncMembers(name, members, state).ConfigureAwait(false);
                 if (box is not null && covers != CoverStyle.None && planned.Members.Count > 0)
                 {
-                    await UpdateCover(box, name, planned, covers, plan, state, cancellationToken).ConfigureAwait(false);
+                    state.Collections[name] = await UpdateCover(box, planned, covers, plan, state.Collections[name], cancellationToken).ConfigureAwait(false);
                 }
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
-                // Logs get shared when asking for help, so they never name what somebody watches.
-                logger.LogError("Could not update a collection: {Error}", e.GetType().Name + e.StackTrace);
-                errors.Add($"{name}: {e.Message}");
+                Report(name, e, errors);
             }
         }
 
+        if (!options.CreateCollections || !options.CoverOthers)
+        {
+            await RemoveOtherCovers(state).ConfigureAwait(false);
+        }
+        else if (covers != CoverStyle.None)
+        {
+            await CoverOthers(plan, state, covers, errors, cancellationToken).ConfigureAwait(false);
+        }
+
         return errors;
+    }
+
+    /// <summary>Takes back the covers drawn for collections of others, except those replaced since.</summary>
+    public async Task RemoveOtherCovers(PluginState state)
+    {
+        foreach (var (id, record) in state.OtherCovers.ToList())
+        {
+            if (Get(id) is { } box && box.HasImage(ImageType.Primary, 0) && Hash(box) == record.CoverHash)
+            {
+                await box.DeleteImageAsync(ImageType.Primary, 0).ConfigureAwait(false);
+            }
+
+            state.OtherCovers.Remove(id);
+        }
     }
 
     /// <summary>Takes out what the plugin added, and deletes the collection if nothing else is left.</summary>
@@ -64,12 +86,56 @@ public sealed class CollectionWriter(
         await collections.RemoveFromCollectionAsync(box.Id, present.Intersect(record.Members).ToList()).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Draws the missing covers of collections made by the user or by other plugins, if they hold videos from the chosen libraries.
+    /// </summary>
+    private async Task CoverOthers(Plan plan, PluginState state, CoverStyle style, List<string> errors, CancellationToken cancellationToken)
+    {
+        var own = state.Collections.Values.Select(c => c.Id).ToHashSet();
+        var others = Find(null).Where(b => !own.Contains(b.Id)).ToList();
+        foreach (var gone in state.OtherCovers.Keys.Except(others.Select(b => b.Id)).ToList())
+        {
+            state.OtherCovers.Remove(gone);
+        }
+
+        foreach (var box in others)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var videos = box.GetLinkedChildren().Select(i => i.Id).Where(plan.Channels.ContainsKey).ToList();
+            if (videos.Count == 0)
+            {
+                continue;
+            }
+
+            try
+            {
+                var record = state.OtherCovers.GetValueOrDefault(box.Id) ?? new CollectionRecord { Id = box.Id };
+                record = await UpdateCover(box, new PlannedCollection(videos, Text.CollectionTitle(box.Name), string.Empty), style, plan, record, cancellationToken).ConfigureAwait(false);
+                if (record.CoverHash.Length > 0)
+                {
+                    state.OtherCovers[box.Id] = record;
+                }
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                Report(box.Name, e, errors);
+            }
+        }
+    }
+
+    /// <summary>Logs get shared when asking for help, so they never name what somebody watches.</summary>
+    private void Report(string name, Exception e, List<string> errors)
+    {
+        logger.LogError("Could not update a collection: {Error}", e.GetType().Name + e.StackTrace);
+        errors.Add($"{name}: {e.Message}");
+    }
+
     private static HashSet<Guid> Members(BoxSet box) => box.GetLinkedChildren().Select(i => i.Id).ToHashSet();
 
     /// <summary>Finds the collections a group holds, except one the user put the group into: that would be a loop.</summary>
     private List<Guid> Parts(string name, PlannedCollection group, PluginState state)
     {
-        var own = state.Collections.GetValueOrDefault(name)?.Id ?? Find(name)?.Id;
+        var own = state.Collections.GetValueOrDefault(name)?.Id ?? Find(name).FirstOrDefault()?.Id;
         return group.Parts.Select(p => Get(state.Collections.GetValueOrDefault(p)?.Id ?? Guid.Empty)).OfType<BoxSet>()
             .Where(b => own is null || !Members(b).Contains(own.Value))
             .Select(b => b.Id).ToList();
@@ -78,7 +144,7 @@ public sealed class CollectionWriter(
     private async Task<BoxSet?> SyncMembers(string name, IReadOnlyList<Guid> wanted, PluginState state)
     {
         var record = state.Collections.GetValueOrDefault(name) ?? new CollectionRecord();
-        var box = Get(record.Id) ?? Find(name);
+        var box = Get(record.Id) ?? Find(name).FirstOrDefault();
         if (box is null)
         {
             if (wanted.Count == 0)
@@ -111,19 +177,19 @@ public sealed class CollectionWriter(
     /// <summary>Jellyfin refuses to look up an empty ID, which a new collection still has.</summary>
     private BoxSet? Get(Guid id) => id == Guid.Empty ? null : library.GetItemById(id) as BoxSet;
 
-    private BoxSet? Find(string name) => library
+    /// <summary>Finds collections by name, or all of them.</summary>
+    private IEnumerable<BoxSet> Find(string? name) => library
         .GetItemList(new InternalItemsQuery { IncludeItemTypes = [BaseItemKind.BoxSet], Recursive = true, Name = name })
-        .OfType<BoxSet>().FirstOrDefault();
+        .OfType<BoxSet>();
 
     /// <summary>Draws a missing cover, or redraws ours after a change of design. A picture chosen by the user stays.</summary>
-    private async Task UpdateCover(
-        BoxSet box, string name, PlannedCollection planned, CoverStyle style, Plan plan, PluginState state, CancellationToken cancellationToken)
+    private async Task<CollectionRecord> UpdateCover(
+        BoxSet box, PlannedCollection planned, CoverStyle style, Plan plan, CollectionRecord record, CancellationToken cancellationToken)
     {
-        var record = state.Collections[name];
         var design = $"{style}|{planned.Color}|{planned.Title}";
         if (box.HasImage(ImageType.Primary, 0) && (record.CoverDesign == design || record.CoverHash.Length == 0 || Hash(box) != record.CoverHash))
         {
-            return;
+            return record;
         }
 
         // One video per channel in turn, starting with the channels most present in the collection.
@@ -138,7 +204,7 @@ public sealed class CollectionWriter(
         using var cover = new MemoryStream(CoverPainter.Paint(planned.Title, planned.Color, pictures));
         await providers.SaveImage(box, cover, "image/jpeg", ImageType.Primary, null, cancellationToken).ConfigureAwait(false);
         await box.UpdateToRepositoryAsync(ItemUpdateType.ImageUpdate, cancellationToken).ConfigureAwait(false);
-        state.Collections[name] = record with { CoverDesign = design, CoverHash = Hash(box) };
+        return record with { CoverDesign = design, CoverHash = Hash(box) };
     }
 
     private static string Hash(BoxSet box)
