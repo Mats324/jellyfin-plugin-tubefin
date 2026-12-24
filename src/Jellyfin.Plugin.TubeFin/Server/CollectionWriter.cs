@@ -101,8 +101,9 @@ public sealed class CollectionWriter(
         foreach (var box in others)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var videos = box.GetLinkedChildren().Select(i => i.Id).Where(plan.Channels.ContainsKey).ToList();
-            if (videos.Count == 0)
+            // One known video is enough to recognize the collection. The others may be in folders that are not organized.
+            var videos = Members(box).ToList();
+            if (!videos.Exists(plan.Channels.ContainsKey))
             {
                 continue;
             }
