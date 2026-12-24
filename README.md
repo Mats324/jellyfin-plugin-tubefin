@@ -80,7 +80,7 @@ Changes apply from the next run, without restarting Jellyfin. *Data and privacy*
 Jellyfin has no setting for the shape of videos inside collections, so TubeFin adds a marked block to the custom CSS of the server and leaves the rest of it alone. This means that:
 
 - it applies to every collection that holds episodes or videos, for all users
-- it works in the web client and in the apps based on it, not in apps with their own design, such as those for TV. In Moonfin, the *Classic* style of its details page shows episodes wide
+- it works in the web client and in the apps based on it, not in apps with their own design, such as those for TV. Moonfin has its own setting: under *Appearance → Details Page*, the *Stage*, *Premiere* and *Classic* styles show episodes wide
 - a change shows up after about a minute, once the page is reloaded
 
 Choosing *Jellyfin's own*, restoring the originals or uninstalling the plugin removes the block.

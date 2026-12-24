@@ -40,6 +40,8 @@
 #TubeFinPage :is(.tf-Wide, .tf-Large, .tf-List) i { aspect-ratio: 16 / 9; }
 #TubeFinPage .tf-List span { align-items: center; display: grid; gap: .6em; grid-template-columns: 26% 1fr; }
 #TubeFinPage input[type=color] { background: none; border: 0; height: 2.4em; padding: 0; width: 4em; }
+#TubeFinPage .tf-note { background: rgba(0, 164, 220, .12); border-inline-start: 4px solid #00a4dc; border-radius: .3em; padding: .8em 1em; }
+#TubeFinPage .tf-note p { margin: .4em 0 0; }
 #TubeFinPage .tf-tabs { border-bottom: 1px solid rgba(128, 128, 128, .4); display: flex; margin: 1em 0; overflow-x: auto; }
 #TubeFinPage .tf-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: inherit; cursor: pointer; flex: none; font: inherit; opacity: .75; padding: .8em 1em; }
 #TubeFinPage .tf-tabs button[aria-selected=true] { border-color: #00a4dc; font-weight: bold; opacity: 1; }
@@ -165,6 +167,7 @@
       <legend><h3 data-t="layout"></h3></legend>
       <div class="fieldDescription" data-t="layoutHelp"></div>
       <div class="tf-layouts" id="tfLayouts"></div>
+      <div class="tf-note" id="tfMoonfin" role="note" hidden><strong data-t="moonfinTitle"></strong><p data-t="moonfinText"></p></div>
     </fieldset>
   </section>
 </div>

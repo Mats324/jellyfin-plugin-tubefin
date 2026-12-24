@@ -60,6 +60,7 @@ const strings = {
         smart: 'Collections by date', smartHelp: 'They refill themselves, for example with the latest 50 videos about one topic.', addSmart: 'Add collection', newSmart: 'New collection', order: 'Fill with', size: 'Number of videos', from: 'From', allVideos: 'All videos',
         groups: 'Groups of collections', groupsHelp: 'Only useful when there are many collections. A group is a collection that holds others, like a folder: for example, Science could hold Math and Physics, to open or play them together. The inner collections also stay in the full list of Jellyfin.', addGroup: 'Add group', newGroup: 'New group', holds: 'Holds', noCollections: 'Add a category or a collection by date first.',
         layout: 'How collections show their videos', layoutHelp: 'Applies when you save, to every collection that holds episodes or videos, for all users of this server. It works in the web client and in the apps based on it, through a block that TubeFin adds to the custom CSS in the server settings. To see it, wait a minute and reload the page.',
+        moonfinTitle: 'Do you use Moonfin?', moonfinText: 'This choice has no effect there, because Moonfin draws collections by itself. For wide episodes, open its Settings, Appearance, Details Page and set Details Screen Style to Stage, Premiere or Classic. Repeat it on each device. It also changes the page of movies and series.',
         layoutOriginal: 'Jellyfin\'s own', layoutWide: 'Wide grid', layoutLarge: 'Large grid, full titles', layoutList: 'List',
         RecentlyAdded: 'Latest added to Jellyfin', NewestPublished: 'Newest on YouTube', OldestPublished: 'Oldest on YouTube',
         advancedHelp: 'Every different keyword found adds points. A category is assigned when they reach the total. Zero points ignores that place.',
@@ -126,6 +127,7 @@ const strings = {
         smart: 'Raccolte per data', smartHelp: 'Si aggiornano da sole, per esempio con gli ultimi 50 video su un argomento.', addSmart: 'Aggiungi raccolta', newSmart: 'Nuova raccolta', order: 'Riempi con', size: 'Numero di video', from: 'Scegli da', allVideos: 'Tutti i video',
         groups: 'Gruppi di raccolte', groupsHelp: 'Utili solo se le raccolte sono tante. Un gruppo è una raccolta che ne contiene altre, come una cartella: per esempio Scienza può contenere Matematica e Fisica, da aprire o riprodurre insieme. Le raccolte interne restano anche nell\'elenco completo di Jellyfin.', addGroup: 'Aggiungi gruppo', newGroup: 'Nuovo gruppo', holds: 'Contiene', noCollections: 'Aggiungi prima una categoria o una raccolta per data.',
         layout: 'Come le raccolte mostrano i video', layoutHelp: 'Vale appena salvi, in ogni raccolta che contiene episodi o video, per tutti gli utenti del server. Funziona nel sito web di Jellyfin e nelle app basate su di esso, con un blocco che TubeFin aggiunge al CSS personalizzato nelle impostazioni del server. Per vederlo aspetta un minuto e ricarica la pagina.',
+        moonfinTitle: 'Usi Moonfin?', moonfinText: 'Lì questa scelta non ha effetto, perché Moonfin disegna le raccolte per conto suo. Per avere gli episodi larghi apri le sue Impostazioni, poi Aspetto, Pagina Dettagli, e in Stile schermata dettagli scegli Palco, Premiere o Classica. Ripetilo su ogni dispositivo. Cambia anche la pagina di film e serie.',
         layoutOriginal: 'Originale di Jellyfin', layoutWide: 'Griglia larga', layoutLarge: 'Griglia grande, titoli interi', layoutList: 'Elenco',
         RecentlyAdded: 'Ultimi aggiunti a Jellyfin', NewestPublished: 'Più recenti su YouTube', OldestPublished: 'Più vecchi su YouTube',
         advancedHelp: 'Ogni parola chiave diversa aggiunge punti. La categoria viene assegnata quando raggiungono il totale. Con zero punti quel posto viene ignorato.',
@@ -425,6 +427,8 @@ export default function (view) {
         }
     }
 
+    const chosenLayout = () => $('tfLayouts').querySelector(':checked')?.value || 'Original';
+
     function collect() {
         return {
             ...config,
@@ -432,7 +436,7 @@ export default function (view) {
             Categories: cards().map(c => c.read()),
             SmartCollections: smartCards().map(c => c.read()),
             CollectionGroups: groupCards().map(c => c.read()),
-            CollectionLayout: $('tfLayouts').querySelector(':checked')?.value || 'Original',
+            CollectionLayout: chosenLayout(),
             ...Object.fromEntries(checks.map(id => [id, $(id).checked])),
             ...Object.fromEntries(numbers.map(id => [id, Number($(id).value)])),
             ...Object.fromEntries(texts.map(id => [id, $(id).value.trim()])),
@@ -515,6 +519,7 @@ export default function (view) {
     /** Runs after every change in the form. */
     function changed() {
         toggleDependents();
+        $('tfMoonfin').hidden = chosenLayout() === 'Original';
         const dirty = JSON.stringify(collect()) !== savedForm;
         $('tfDirty').hidden = !dirty;
         $('tfDiscard').hidden = !dirty;

@@ -80,7 +80,7 @@ Le modifiche valgono dalla prossima esecuzione, senza riavviare Jellyfin. In *Da
 Jellyfin non ha un'impostazione per la forma dei video nelle raccolte, quindi TubeFin aggiunge un blocco riconoscibile al CSS personalizzato del server, senza toccare il resto. Di conseguenza:
 
 - vale per ogni raccolta che contiene episodi o video, per tutti gli utenti
-- funziona nel sito web di Jellyfin e nelle app basate su di esso, non in quelle con grafica propria, come le app per TV. In Moonfin, lo stile *Classica* della pagina dettagli mostra gli episodi larghi
+- funziona nel sito web di Jellyfin e nelle app basate su di esso, non in quelle con grafica propria, come le app per TV. Moonfin ha una sua impostazione: in *Aspetto → Pagina Dettagli*, gli stili *Palco*, *Premiere* e *Classica* mostrano gli episodi larghi
 - una modifica si vede dopo circa un minuto, ricaricando la pagina
 
 Se scegli *Originale di Jellyfin*, ripristini gli originali o disinstalli il plugin, il blocco viene tolto.
